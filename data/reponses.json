@@ -1,24 +1,201 @@
 {
   "entries": [
-    { "id": "guy", "name": "Guy", "status": "yes", "count": 2, "note": "", "dishes": [ { "category": "Plat principal", "item": "Petits pains salade de poulet", "portions": "" } ], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "caroline", "name": "Caroline", "status": "no", "count": 0, "note": "Ne peut pas", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "marilou", "name": "Marilou", "status": "no", "count": 0, "note": "Ne peut pas", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "julie", "name": "Julie", "status": "yes", "count": 2, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "audrey", "name": "Audrey", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "antoine", "name": "Antoine", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "francine", "name": "Francine", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "nicolas", "name": "Nicolas", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "emilie", "name": "Emilie", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "ginette", "name": "Ginette", "status": "yes", "count": 2, "note": "", "dishes": [ { "category": "Autres", "item": "Salade d'amour", "portions": "10-15 personnes env." }, { "category": "Dessert", "item": "Biscuits moelleux aux brisures de chocolat", "portions": "30 environ" } ], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "philippe", "name": "Philippe", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "pier-luc", "name": "Pier-Luc", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "marie-pier", "name": "Marie-Pier", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "marcel", "name": "Marcel", "status": "yes", "count": 2, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "lydiane", "name": "Lydiane", "status": "yes", "count": 2, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "leonie", "name": "Leonie", "status": "yes", "count": 2, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "anthony", "name": "Anthony", "status": "yes", "count": 2, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "andre", "name": "André", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "alexandra", "name": "Alexandra", "status": "pending", "count": 0, "note": "", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" },
-    { "id": "jacques", "name": "Jacques", "status": "no", "count": 0, "note": "Jacques travaille", "dishes": [], "updatedAt": "2026-12-11T00:00:00Z" }
+    {
+      "id": "guy",
+      "name": "Guy",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [
+        {
+          "category": "Plat principal",
+          "item": "Petits pains salade de poulet",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "caroline",
+      "name": "Caroline",
+      "status": "no",
+      "count": 0,
+      "note": "Ne peut pas",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "marilou",
+      "name": "Marilou",
+      "status": "no",
+      "count": 0,
+      "note": "Ne peut pas",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "julie",
+      "name": "Julie",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "audrey",
+      "name": "Audrey",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "antoine",
+      "name": "Antoine",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "francine",
+      "name": "Francine",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "nicolas",
+      "name": "Nicolas",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "emilie",
+      "name": "Emilie",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "ginette",
+      "name": "Ginette",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [
+        {
+          "category": "Autres",
+          "item": "Salade d'amour",
+          "portions": "10-15 personnes env."
+        },
+        {
+          "category": "Dessert",
+          "item": "Biscuits moelleux aux brisures de chocolat",
+          "portions": "30 environ"
+        }
+      ],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "philippe",
+      "name": "Philippe",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "pier-luc",
+      "name": "Pier-Luc",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "marie-pier",
+      "name": "Marie-Pier",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "marcel",
+      "name": "Marcel",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "lydiane",
+      "name": "Lydiane",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "leonie",
+      "name": "Leonie",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "status": "yes",
+      "count": 2,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "andre",
+      "name": "André",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "alexandra",
+      "name": "Alexandra",
+      "status": "pending",
+      "count": 0,
+      "note": "",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    },
+    {
+      "id": "jacques",
+      "name": "Jacques",
+      "status": "no",
+      "count": 0,
+      "note": "Jacques travaille",
+      "dishes": [],
+      "updatedAt": "2026-12-11T00:00:00Z"
+    }
   ]
 }
