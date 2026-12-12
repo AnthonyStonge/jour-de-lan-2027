@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Party du Jour de l'An 2027</title>
+  <meta name="description" content="Présences et plats pour le party du Jour de l'An 2027 de la famille." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <p class="eyebrow">La famille se rassemble 🎉</p>
+    <h1>Party du <em>Jour de l'An</em> <span class="year">2027</span></h1>
+    <p class="lead">Afin de faciliter le suivi des présences et des plats, chacun inscrit sa réponse ici. Vous pouvez la modifier en tout temps.</p>
+    <div class="countdown" id="countdown" aria-label="Compte à rebours vers 2027">
+      <div><b id="cd-d">–</b><span>jours</span></div>
+      <div><b id="cd-h">–</b><span>heures</span></div>
+      <div><b id="cd-m">–</b><span>min</span></div>
+      <div><b id="cd-s">–</b><span>sec</span></div>
+    </div>
+    <button class="btn btn-gold btn-xl" id="cta">✍️ Je donne ma réponse</button>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-live="polite">
+      <article class="stat stat-main"><span class="stat-emoji">🥳</span><b id="st-people">–</b><span>personnes présentes à date</span></article>
+      <article class="stat"><span class="stat-emoji">✅</span><b id="st-yes">–</b><span>familles confirmées</span></article>
+      <article class="stat"><span class="stat-emoji">⏳</span><b id="st-pending">–</b><span>en attente de réponse</span></article>
+      <article class="stat"><span class="stat-emoji">🍽️</span><b id="st-dishes">–</b><span>plats prévus</span></article>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>🍽️ Le menu jusqu'ici</h2>
+        <p class="muted">Regardez ce qui manque avant de choisir votre plat!</p>
+      </div>
+      <div class="menu" id="menu"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head row">
+        <h2>👨‍👩‍👧‍👦 Les invités</h2>
+        <input type="search" id="search" placeholder="Rechercher un nom…" aria-label="Rechercher un nom" />
+      </div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" class="tab active" data-filter="all">Tous</button>
+        <button role="tab" class="tab" data-filter="yes">Présents</button>
+        <button role="tab" class="tab" data-filter="pending">En attente</button>
+        <button role="tab" class="tab" data-filter="no">Absents</button>
+      </div>
+      <div class="guests" id="guests"><p class="muted">Chargement…</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fait avec ❤️ pour la famille · <a href="telecharger.html">Télécharger les résultats (Excel)</a></p>
+  </footer>
+
+  <!-- Form dialog -->
+  <dialog id="dlg">
+    <form id="form" method="dialog" novalidate>
+      <button type="button" class="close" id="close" aria-label="Fermer">✕</button>
+      <h2 id="form-title">Ma réponse</h2>
+
+      <label class="field">
+        <span>Votre nom (ou nom de la famille)</span>
+        <input type="text" id="f-name" list="names" autocomplete="off" required placeholder="Ex.: Ginette" />
+        <datalist id="names"></datalist>
+        <small class="hint" id="name-hint"></small>
+      </label>
+
+      <fieldset class="field">
+        <legend>Serez-vous présent?</legend>
+        <div class="seg" id="f-status">
+          <button type="button" data-v="yes">🎉 Oui, présent!</button>
+          <button type="button" data-v="no">😢 Je ne peux pas</button>
+        </div>
+      </fieldset>
+
+      <div class="field" id="count-wrap">
+        <span>Nombre de personnes présentes</span>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Moins">−</button>
+          <output id="f-count">2</output>
+          <button type="button" id="plus" aria-label="Plus">+</button>
+        </div>
+      </div>
+
+      <div class="field" id="dishes-wrap">
+        <span>Plat(s) ou article(s) apporté(s)</span>
+        <small class="hint">Précisez si vegan, sans lactose, etc. Vous pouvez ajouter plus d'un plat.</small>
+        <div id="dishes"></div>
+        <button type="button" class="btn btn-ghost" id="add-dish">＋ Ajouter un plat</button>
+      </div>
+
+      <label class="field">
+        <span>Note (optionnel)</span>
+        <input type="text" id="f-note" maxlength="200" placeholder="Ex.: on arrive vers 18 h" />
+      </label>
+
+      <p class="error" id="form-error" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-danger-ghost" id="delete" hidden>Supprimer</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="cancel">Annuler</button>
+        <button type="submit" class="btn btn-gold" id="submit">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="dish-tpl">
+    <div class="dish-row">
+      <select class="d-cat" aria-label="Catégorie de plat"></select>
+      <input class="d-item" type="text" placeholder="Ex.: Salade de pâtes (vegan)" aria-label="Plat ou article" />
+      <input class="d-portions" type="text" placeholder="Portions" aria-label="Portions estimées" />
+      <button type="button" class="d-remove" aria-label="Retirer ce plat">✕</button>
+    </div>
+  </template>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

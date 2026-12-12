@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Télécharger les résultats — Jour de l'An 2027</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📥</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .dl { max-width: 560px; margin: 10vh auto; padding: 0 18px; position: relative; z-index: 1; }
+    .dl .card { text-align: center; padding: 40px 30px; }
+    .dl h1 { color: var(--ink); font-size: 2rem; }
+    .dl .big { font-size: 3.4rem; margin-bottom: 6px; }
+    .dl .btn { margin-top: 22px; }
+    .dl small { display: block; margin-top: 16px; color: var(--muted); }
+    .dl a.back { color: var(--gold); display: inline-block; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="dl">
+    <div class="card">
+      <div class="big">📥</div>
+      <h1>Résultats du Jour de l'An 2027</h1>
+      <p class="muted" id="msg">Préparation du fichier Excel…</p>
+      <button class="btn btn-gold btn-xl" id="dl" disabled>Télécharger le fichier Excel</button>
+      <small>Le fichier contient toujours les réponses les plus récentes.</small>
+    </div>
+    <p style="text-align:center"><a class="back" href="./">← Retour au site</a></p>
+  </div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    (async function () {
+      const msg = document.getElementById('msg');
+      const btn = document.getElementById('dl');
+      const CATS = ['Entrée', 'Plat principal', 'Breuvages', 'Dessert', 'Grignotines, autres', 'Autres'];
+      const LABEL = { yes: 'Présent', no: 'Absent', pending: 'En attente' };
+      let data;
+      try { data = await Store.load(); } catch (e) { msg.textContent = e.message; return; }
+      const entries = (data.entries || []).slice().sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+      const fmt = (iso) => (iso ? new Date(iso).toLocaleString('fr-CA', { dateStyle: 'short', timeStyle: 'short' }) : '');
+
+      function build() {
+        const wb = XLSX.utils.book_new();
+        const yes = entries.filter((e) => e.status === 'yes');
+        const dishes = entries.flatMap((e) => (e.dishes || []).map((d) => ({ ...d, who: e.name })));
+
+        const summary = [
+          ["Party du Jour de l'An 2027 — Récapitulatif"],
+          ['Généré le', fmt(new Date().toISOString())],
+          [],
+          ['Personnes présentes à date', yes.reduce((n, e) => n + (Number(e.count) || 0), 0)],
+          ['Familles confirmées', yes.length],
+          ['Absents', entries.filter((e) => e.status === 'no').length],
+          ['En attente de réponse', entries.filter((e) => e.status === 'pending').length],
+          [],
+          ['Catégorie de plat', 'Nb de plats apportés'],
+          ...CATS.map((c) => [c, dishes.filter((d) => d.category === c).length]),
+          ['Total des plats', dishes.length],
+        ];
+        const s1 = XLSX.utils.aoa_to_sheet(summary);
+        s1['!cols'] = [{ wch: 32 }, { wch: 22 }];
+        XLSX.utils.book_append_sheet(wb, s1, 'Récapitulatif');
+
+        const rows = [['Nom', 'Réponse', 'Nombre de personnes', 'Plats apportés', 'Note', 'Dernière mise à jour']];
+        entries.forEach((e) => rows.push([e.name, LABEL[e.status] || e.status, e.status === 'yes' ? Number(e.count) || 0 : 0,
+          (e.dishes || []).map((d) => `${d.item || '(à préciser)'} [${d.category}]`).join(' ; '), e.note || '', fmt(e.updatedAt)]));
+        const s2 = XLSX.utils.aoa_to_sheet(rows);
+        s2['!cols'] = [{ wch: 20 }, { wch: 12 }, { wch: 20 }, { wch: 60 }, { wch: 30 }, { wch: 20 }];
+        s2['!autofilter'] = { ref: 'A1:F' + rows.length };
+        XLSX.utils.book_append_sheet(wb, s2, 'Présences');
+
+        const drows = [["Nom de l'invité", 'Catégorie de plat', 'Plat ou article apporté', 'Portions estimées']];
+        dishes.sort((a, b) => CATS.indexOf(a.category) - CATS.indexOf(b.category)).forEach((d) => drows.push([d.who, d.category, d.item, d.portions]));
+        const s3 = XLSX.utils.aoa_to_sheet(drows);
+        s3['!cols'] = [{ wch: 20 }, { wch: 22 }, { wch: 50 }, { wch: 22 }];
+        s3['!autofilter'] = { ref: 'A1:D' + drows.length };
+        XLSX.utils.book_append_sheet(wb, s3, 'Plats');
+
+        const day = new Date().toISOString().slice(0, 10);
+        XLSX.writeFile(wb, `Jour de l'an 2027 - Résultats (${day}).xlsx`);
+      }
+
+      msg.textContent = `${entries.length} réponses prêtes. Le téléchargement démarre…`;
+      btn.disabled = false;
+      btn.onclick = build;
+      build();
+    })();
+  </script>
+</body>
+</html>
