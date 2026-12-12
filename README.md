@@ -3,8 +3,8 @@
 Site de la famille pour inscrire les présences et les plats apportés au party du Jour de l'An.
 Remplace le tableau Excel « Tableau plats et présences ».
 
-- **Site :** `https://<utilisateur>.github.io/jour-de-lan-2027/`
-- **Télécharger les résultats (Excel) :** `https://<utilisateur>.github.io/jour-de-lan-2027/telecharger.html`
+- **Site :** `https://anthonystonge.github.io/jour-de-lan-2027/`
+- **Télécharger les résultats (Excel) :** `https://anthonystonge.github.io/jour-de-lan-2027/telecharger.html`
 
 ## Comment ça marche
 
