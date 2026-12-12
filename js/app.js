@@ -68,7 +68,7 @@
           ${(e.dishes || []).length ? `<div class="chips">${e.dishes.map((d) => `<span class="chip">${catEmoji(d.category)} ${esc(d.item || d.category)}</span>`).join('')}</div>` : ''}
           ${e.note ? `<p class="g-note">“${esc(e.note)}”</p>` : ''}
         </div>
-        <button class="btn btn-small" data-edit="${esc(e.id)}">${e.status === 'pending' ? 'Répondre' : 'Modifier'}</button>
+        <button class="btn btn-small ${e.status === 'pending' ? 'btn-gold' : ''}" data-edit="${esc(e.id)}">${e.status === 'pending' ? 'Répondre' : 'Modifier'}</button>
       </article>`).join('') : '<p class="muted center">Aucun invité ne correspond.</p>';
 
     $('#names').innerHTML = entries.map((e) => `<option value="${esc(e.name)}">`).join('');
@@ -126,7 +126,8 @@
   $('#minus').onclick = () => setCount(count - 1);
   $('#plus').onclick = () => setCount(count + 1);
   $('#add-dish').onclick = () => addDish();
-  $('#cta').onclick = () => open();
+  $('#cta').onclick = $('#fab').onclick = () => open();
+  new IntersectionObserver(([e]) => $('#fab').classList.toggle('show', !e.isIntersecting)).observe($('#cta'));
   $('#close').onclick = $('#cancel').onclick = () => dlg.close();
   $('#guests').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-edit]');
@@ -205,10 +206,9 @@
   let parts = [];
   const resize = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
   addEventListener('resize', resize); resize();
-  const COLORS = ['#f5c96b', '#ffe7a8', '#ffffff', '#e8a0bf', '#9ad0ec'];
-  for (let i = 0; i < 70; i++) parts.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.4, s: Math.random() * 0.0004 + 0.0001, tw: Math.random() * 6, kind: 'star' });
+  const COLORS = ['#c9a45c', '#e6c98a', '#a8843f', '#f3e3bd'];
   function confetti() {
-    for (let i = 0; i < 160; i++) parts.push({ x: 0.5 + (Math.random() - 0.5) * 0.3, y: 0.35, vx: (Math.random() - 0.5) * 0.02, vy: -Math.random() * 0.02 - 0.005, r: Math.random() * 4 + 2, c: COLORS[i % COLORS.length], rot: Math.random() * 6, life: 1, kind: 'conf' });
+    for (let i = 0; i < 90; i++) parts.push({ x: 0.5 + (Math.random() - 0.5) * 0.3, y: 0.35, vx: (Math.random() - 0.5) * 0.02, vy: -Math.random() * 0.02 - 0.005, r: Math.random() * 4 + 2, c: COLORS[i % COLORS.length], rot: Math.random() * 6, life: 1, kind: 'conf' });
   }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function frame(t) {

@@ -8,14 +8,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
   <canvas id="sparkles" aria-hidden="true"></canvas>
 
   <header class="hero">
-    <p class="eyebrow">La famille se rassemble 🎉</p>
+    <p class="eyebrow">La famille se rassemble</p>
     <h1>Party du <em>Jour de l'An</em> <span class="year">2027</span></h1>
     <p class="lead">Afin de faciliter le suivi des présences et des plats, chacun inscrit sa réponse ici. Vous pouvez la modifier en tout temps.</p>
     <div class="countdown" id="countdown" aria-label="Compte à rebours vers 2027">
@@ -24,20 +24,24 @@
       <div><b id="cd-m">–</b><span>min</span></div>
       <div><b id="cd-s">–</b><span>sec</span></div>
     </div>
-    <button class="btn btn-gold btn-xl" id="cta">✍️ Je donne ma réponse</button>
+    <div class="cta-box">
+      <p class="cta-step">Étape unique — inscrivez votre présence et votre plat</p>
+      <button class="btn btn-gold btn-xl" id="cta">Je donne ma réponse <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="cta-sub">Déjà inscrit? Cliquez sur votre nom dans la liste plus bas pour modifier.</p>
+    </div>
   </header>
 
   <main>
     <section class="stats" id="stats" aria-live="polite">
-      <article class="stat stat-main"><span class="stat-emoji">🥳</span><b id="st-people">–</b><span>personnes présentes à date</span></article>
-      <article class="stat"><span class="stat-emoji">✅</span><b id="st-yes">–</b><span>familles confirmées</span></article>
-      <article class="stat"><span class="stat-emoji">⏳</span><b id="st-pending">–</b><span>en attente de réponse</span></article>
-      <article class="stat"><span class="stat-emoji">🍽️</span><b id="st-dishes">–</b><span>plats prévus</span></article>
+      <article class="stat stat-main"><b id="st-people">–</b><span>personnes présentes à date</span></article>
+      <article class="stat"><b id="st-yes">–</b><span>familles confirmées</span></article>
+      <article class="stat"><b id="st-pending">–</b><span>en attente de réponse</span></article>
+      <article class="stat"><b id="st-dishes">–</b><span>plats prévus</span></article>
     </section>
 
     <section class="card">
       <div class="card-head">
-        <h2>🍽️ Le menu jusqu'ici</h2>
+        <h2>Le menu jusqu'ici</h2>
         <p class="muted">Regardez ce qui manque avant de choisir votre plat!</p>
       </div>
       <div class="menu" id="menu"></div>
@@ -45,7 +49,7 @@
 
     <section class="card">
       <div class="card-head row">
-        <h2>👨‍👩‍👧‍👦 Les invités</h2>
+        <h2>Les invités</h2>
         <input type="search" id="search" placeholder="Rechercher un nom…" aria-label="Rechercher un nom" />
       </div>
       <div class="tabs" role="tablist" id="tabs">
@@ -59,7 +63,7 @@
   </main>
 
   <footer>
-    <p>Fait avec ❤️ pour la famille · <a href="telecharger.html">Télécharger les résultats (Excel)</a></p>
+    <p>Pour la famille · <a href="telecharger.html">Télécharger les résultats (Excel)</a></p>
   </footer>
 
   <!-- Form dialog -->
@@ -124,10 +128,12 @@
     </div>
   </template>
 
+  <button class="fab" id="fab" aria-label="Je donne ma réponse">✍ Je donne ma réponse</button>
+
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="js/config.js?v=2"></script>
-  <script src="js/store.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/store.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
