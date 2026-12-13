@@ -167,8 +167,14 @@
       "status": "yes",
       "count": 2,
       "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "dishes": [
+        {
+          "category": "Grignotines, autres",
+          "item": "Saumon popcorn",
+          "portions": "15"
+        }
+      ],
+      "updatedAt": "2026-12-13T03:29:59.436Z"
     },
     {
       "id": "andre",
