@@ -110,11 +110,11 @@
     {
       "id": "philippe",
       "name": "Philippe",
-      "status": "pending",
-      "count": 0,
+      "status": "yes",
+      "count": 5,
       "note": "",
       "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "updatedAt": "2026-12-15T02:32:59.543Z"
     },
     {
       "id": "pier-luc",
