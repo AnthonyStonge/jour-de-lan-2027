@@ -149,8 +149,19 @@
       "status": "yes",
       "count": 2,
       "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "dishes": [
+        {
+          "category": "Entrée",
+          "item": "Potage vegan",
+          "portions": ""
+        },
+        {
+          "category": "Grignotines, autres",
+          "item": "Pain sans gluten",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-15T17:46:21.434Z"
     },
     {
       "id": "anthony",
