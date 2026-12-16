@@ -139,9 +139,15 @@
       "name": "Marcel",
       "status": "yes",
       "count": 2,
-      "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "note": "Tous les assiettes en carton rigide (petites et grandes), verres et verre pour le vin, ustensiles.",
+      "dishes": [
+        {
+          "category": "Autres",
+          "item": "",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-16T01:52:22.244Z"
     },
     {
       "id": "lydiane",
