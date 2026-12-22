@@ -72,11 +72,17 @@
     {
       "id": "nicolas",
       "name": "Nicolas",
-      "status": "pending",
-      "count": 0,
+      "status": "yes",
+      "count": 4,
       "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "dishes": [
+        {
+          "category": "Autres",
+          "item": "Salade de brocolis",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-22T23:46:51.868Z"
     },
     {
       "id": "emilie",
