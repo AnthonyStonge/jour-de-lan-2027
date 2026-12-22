@@ -17,6 +17,7 @@
   let entries = [];
   let filter = 'all';
   let editingId = null;
+  let isNewPerson = false; // confirmed: not one of the guests who already have this name
   let status = 'yes';
   let count = 2;
 
@@ -71,7 +72,7 @@
         <button class="btn btn-small ${e.status === 'pending' ? 'btn-gold' : ''}" data-edit="${esc(e.id)}">${e.status === 'pending' ? 'Répondre' : 'Modifier'}</button>
       </article>`).join('') : '<p class="muted center">Aucun invité ne correspond.</p>';
 
-    $('#names').innerHTML = entries.map((e) => `<option value="${esc(e.name)}">`).join('');
+    $('#names').innerHTML = [...new Set(entries.map((e) => e.name))].map((n) => `<option value="${esc(n)}">`).join('');
   }
 
   // ---------- Form ----------
@@ -98,6 +99,8 @@
 
   function fill(e) {
     editingId = e ? e.id : null;
+    isNewPerson = false;
+    $('#same-name').hidden = true;
     $('#form-title').textContent = e && e.status !== 'pending' ? 'Modifier la réponse' : 'Ma réponse';
     $('#f-name').value = e ? e.name : '';
     $('#f-note').value = e ? e.note || '' : '';
@@ -112,14 +115,39 @@
 
   function open(e) { fill(e || null); dlg.showModal(); if (!e) $('#f-name').focus(); }
 
+  // Two guests can share a name, so a typed name never switches entries by itself: the person picks.
+  const sameName = (list, name) => list.filter((x) => x.id !== editingId && norm(x.name) === norm(name));
+  const describe = (e) => [e.name, e.status === 'yes' ? e.count + ' pers.' : e.status === 'no' ? 'absent' : 'en attente', ...(e.dishes || []).map((d) => d.item).filter(Boolean)].join(' · ');
+
+  function showSameName(matches) {
+    $('#same-name').hidden = !matches.length;
+    $('#same-name-list').innerHTML = matches.map((e) => `<button type="button" class="btn btn-small" data-pick="${esc(e.id)}">C'est moi : ${esc(describe(e))}</button>`).join('')
+      + '<button type="button" class="btn btn-small" data-pick="">Non, je suis une autre personne</button>';
+  }
+
   $('#f-name').addEventListener('change', () => {
-    const match = entries.find((x) => norm(x.name) === norm($('#f-name').value));
-    if (match && match.id !== editingId) {
-      fill(match);
-      $('#name-hint').textContent = 'Bon retour! Voici la réponse déjà inscrite pour ' + match.name + ', modifiez-la au besoin.';
-    } else if (!match && editingId && entries.find((x) => x.id === editingId && norm(x.name) !== norm($('#f-name').value))) {
-      $('#name-hint').textContent = 'Le nom sera changé pour « ' + $('#f-name').value + ' ».';
+    const name = $('#f-name').value.trim();
+    const current = entries.find((x) => x.id === editingId);
+    const matches = name ? sameName(entries, name) : [];
+    isNewPerson = false;
+    if (current) {
+      const renamed = norm(current.name) !== norm(name);
+      $('#name-hint').textContent = !name || !renamed ? 'Vous modifiez la réponse de ' + current.name + '.'
+        : 'Le nom « ' + current.name + ' » sera changé pour « ' + name + ' ».' + (matches.length ? ' Une autre personne porte déjà ce nom; ajoutez une initiale si vous voulez les distinguer.' : '');
+    } else {
+      $('#name-hint').textContent = '';
+      showSameName(matches);
     }
+  });
+
+  $('#same-name').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-pick]');
+    if (!b) return;
+    $('#form-error').textContent = '';
+    if (b.dataset.pick) return fill(entries.find((e) => e.id === b.dataset.pick));
+    isNewPerson = true;
+    $('#same-name').hidden = true;
+    $('#name-hint').textContent = 'Une nouvelle réponse sera créée. Ajoutez une initiale à votre nom pour vous distinguer.';
   });
 
   document.querySelectorAll('#f-status button').forEach((b) => (b.onclick = () => setStatus(b.dataset.v)));
@@ -154,11 +182,18 @@
 
     const entry = { name, status, count: status === 'yes' ? count : 0, note: $('#f-note').value.trim(), dishes, updatedAt: new Date().toISOString() };
     const prevId = editingId;
+    const confirmedNew = isNewPerson;
     busy(true, 'Enregistrement…');
     try {
       const data = await Store.save((d) => {
-        let idx = prevId ? d.entries.findIndex((x) => x.id === prevId) : -1;
-        if (idx < 0) idx = d.entries.findIndex((x) => norm(x.name) === norm(name));
+        const idx = prevId ? d.entries.findIndex((x) => x.id === prevId) : -1;
+        const matches = idx < 0 && !confirmedNew ? sameName(d.entries, name) : [];
+        if (matches.length) {
+          entries = d.entries;
+          editingId = null;
+          showSameName(matches);
+          throw new Error('Ce nom est déjà inscrit. Dites-nous si c\'est vous (sous le nom), puis enregistrez.');
+        }
         if (idx >= 0) d.entries[idx] = { ...d.entries[idx], ...entry };
         else {
           let id = slug(name), n = 2;
