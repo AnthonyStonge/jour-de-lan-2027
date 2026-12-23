@@ -261,6 +261,21 @@
         }
       ],
       "updatedAt": "2026-12-15T10:36:18.068Z"
+    },
+    {
+      "id": "pierre-luc",
+      "name": "Pierre-luc",
+      "status": "yes",
+      "count": 5,
+      "note": "",
+      "dishes": [
+        {
+          "category": "Plat principal",
+          "item": "Salade de pâtes (style club sandwich)",
+          "portions": "25"
+        }
+      ],
+      "updatedAt": "2026-12-23T00:01:37.453Z"
     }
   ]
 }
