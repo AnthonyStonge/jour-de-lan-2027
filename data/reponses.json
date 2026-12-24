@@ -87,11 +87,22 @@
     {
       "id": "nicolas-2",
       "name": "Nicolas",
-      "status": "pending",
-      "count": 0,
+      "status": "yes",
+      "count": 5,
       "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-11T00:00:00Z"
+      "dishes": [
+        {
+          "category": "Dessert",
+          "item": "Dessert à déterminer",
+          "portions": ""
+        },
+        {
+          "category": "Dessert",
+          "item": "Sucre à la crème",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-24T03:27:36.760Z"
     },
     {
       "id": "emilie",
