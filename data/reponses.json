@@ -66,8 +66,19 @@
       "status": "yes",
       "count": 1,
       "note": "",
-      "dishes": [],
-      "updatedAt": "2026-12-15T22:16:18.291Z"
+      "dishes": [
+        {
+          "category": "Plat principal",
+          "item": "Saumon glacé,riz, fenouil",
+          "portions": ""
+        },
+        {
+          "category": "Dessert",
+          "item": "Carrés aux dattes",
+          "portions": ""
+        }
+      ],
+      "updatedAt": "2026-12-24T21:53:43.258Z"
     },
     {
       "id": "nicolas",
